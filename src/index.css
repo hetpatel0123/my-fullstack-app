@@ -1,0 +1,4 @@
+.nav-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(110,142,251,.25);
+}
