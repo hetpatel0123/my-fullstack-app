@@ -48,7 +48,7 @@ export default function Register() {
     <div style={sx.page}>
       <div style={sx.wrap}>
         <section style={sx.hero}>
-          <div style={sx.brand}>your<span style={{opacity:.7}}>app</span></div>
+          <div style={sx.brand}>Het's Auth<span style={{opacity:.7}}></span></div>
           <h1 style={sx.h1}>Join free. Get more done.</h1>
           <p style={sx.p}>Create projects, collaborate in real time, and track progress.</p>
 

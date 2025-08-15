@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Login from "./Login";
 import Register from "./Register";
 import Dashboard from "./Dashboard";
+import ForgotPassword from "./ForgotPassword";
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -33,7 +34,7 @@ export default function App() {
       <header style={sx.header}>
         <div style={sx.row}>
           <a href="/" style={sx.brand}>
-             HetTech <span style={{ opacity: 0.8 }}>Certified</span>
+             HetTech.Ltd <span style={{ opacity: 0.8 }}></span>
           </a>
 
           <nav style={sx.nav}>
@@ -80,6 +81,7 @@ export default function App() {
             <Route path="/login" element={<Login onLogin={handleLogin} />} />
             <Route path="/register" element={<Register />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/forgot" element={<ForgotPassword />} />
           </Routes>
         </div>
       </main>

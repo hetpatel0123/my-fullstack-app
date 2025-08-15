@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "./api";
+import { Link } from "react-router-dom";
 
 export default function Login({ onLogin }) {
   const [username, setUsername] = useState("");
@@ -39,7 +40,7 @@ export default function Login({ onLogin }) {
         {/* Left: small value prop */}
         <section style={sx.hero}>
           <div style={sx.brand}>
-            your<span style={{ opacity: 0.7 }}>app</span>
+            Het's Auth<span style={{ opacity: 0.7 }}></span>
           </div>
           <h1 style={sx.h1}>Welcome back</h1>
           <p style={sx.p}>
@@ -108,9 +109,7 @@ export default function Login({ onLogin }) {
             </button>
 
             <div style={sx.rowBetween}>
-              <a href="#" style={sx.link}>
-                Forgot password?
-              </a>
+              <Link to="/forgot" style={sx.link}>Forgot password?</Link>
             </div>
           </form>
 
