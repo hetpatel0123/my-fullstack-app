@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # Django Backend with SQLite
+  backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - sqlite_data:/app/data  # Directory to persist SQLite database
+    environment:
+      - DEBUG=1
+    networks:
+      - auth-network
+
+  # React Frontend  
+  frontend:
+    build:
+      context: ../auth-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../auth-frontend:/app
+      - /app/node_modules  # Prevent overwriting node_modules
+    environment:
+      - REACT_APP_API_URL=http://3.111.150.172:8000/api  # Backend API URL
+      - CHOKIDAR_USEPOLLING=true  # For hot reload in Docker
+    depends_on:
+      - backend
+    networks:
+      - auth-network
+
+volumes:
+  sqlite_data:  # Volume to persist SQLite database
+
+networks:
+  auth-network:
+    driver: bridge
