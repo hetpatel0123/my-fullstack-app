@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "./api";
 
 export default function Register() {
@@ -9,6 +10,7 @@ export default function Register() {
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
   const [touched, setTouched] = useState({});
+  const navigate = useNavigate();   // 👈 for redirect
 
   const strength = useMemo(() => {
     let s = 0;
@@ -26,8 +28,12 @@ export default function Register() {
     setMsg("");
     try {
       await API.post("/auth/register/", { username, email, password });
-      setMsg("✅ Registered successfully! Please login.");
-      setUsername(""); setEmail(""); setPassword("");
+      setMsg("✅ Registered successfully!");
+      setUsername(""); 
+      setEmail(""); 
+      setPassword("");
+      setTouched({});   // ✅ reset touched so red texts disappear
+      navigate("/login"); // ✅ redirect immediately
     } catch {
       setMsg("❌ Could not register. Check your details and try again.");
     } finally {
