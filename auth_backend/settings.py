@@ -15,7 +15,7 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-ALLOWED_HOSTS = ['backend', '0.0.0.0', '*','3.111.150.172']
+ALLOWED_HOSTS = ['backend', '0.0.0.0', '*','3.111.150.172', '43.205.139.131']
 CORS_ALLOWED_ORIGINS = [
     "http://3.111.150.172:3000",
     "http://127.0.0.1:3000",
@@ -29,8 +29,6 @@ SECRET_KEY = 'django-insecure-4i%#e@19+bjqv4h7=qhz5f(0ps0t40%^9-bzva^x)ad!_7g(ig
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
-ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -56,7 +54,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-MIDDLEWARE.insert(0, "corsheaders.middleware.CorsMiddleware")
 
 ROOT_URLCONF = 'auth_backend.urls'
 
@@ -135,3 +132,4 @@ REST_FRAMEWORK = {
     )
 }
 CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
